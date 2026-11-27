@@ -81,7 +81,7 @@
 }
 
 .column {
-  flex: 1 0 220px;
+  flex: 1 0 190px;
   background: var(--surface);
   border-radius: var(--radius-md);
   padding: var(--space-3);
@@ -120,7 +120,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+.card-select select {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-select button {
+  padding: 2px 8px;
+  font-size: 13px;
 }
 
 .drag-handle {
@@ -136,10 +145,9 @@
   cursor: grabbing;
 }
 
-.card-select .danger {
+.danger {
   color: var(--stage-rejected);
 }
-
 .card-company {
   margin: var(--space-2) 0 0;
   font-weight: 600;
@@ -287,4 +295,129 @@ dialog textarea {
   .page h1 {
     font-size: 28px;
   }
+}
+.segmented {
+  display: inline-flex;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.segment {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  padding: var(--space-2) var(--space-4);
+}
+
+.segment.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.pill {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  text-transform: capitalize;
+}
+
+.stage-wishlist {
+  color: var(--stage-wishlist);
+}
+.stage-applied {
+  color: var(--stage-applied);
+}
+.stage-interview {
+  color: var(--stage-interview);
+}
+.stage-offer {
+  color: var(--stage-offer);
+}
+.stage-rejected {
+  color: var(--stage-rejected);
+}
+
+.column {
+  border-top: 3px solid var(--stage, var(--border));
+}
+
+.column[data-status="wishlist"] {
+  --stage: var(--stage-wishlist);
+}
+.column[data-status="applied"] {
+  --stage: var(--stage-applied);
+}
+.column[data-status="interview"] {
+  --stage: var(--stage-interview);
+}
+.column[data-status="offer"] {
+  --stage: var(--stage-offer);
+}
+.column[data-status="rejected"] {
+  --stage: var(--stage-rejected);
 }

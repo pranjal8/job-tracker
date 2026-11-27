@@ -1,5 +1,5 @@
-import { STATUSES, isStatus } from "../constants";
-import type { SortOrder, StatusFilter } from "../utils/getVisibleApplications";
+import { STATUS_FILTERS, type StatusFilter } from "../constants";
+import type { SortOrder } from "../utils/getVisibleApplications";
 
 interface Props {
   query: string;
@@ -20,6 +20,20 @@ export default function Toolbar({
 }: Props) {
   return (
     <div className="toolbar">
+      <div className="chips" role="group" aria-label="Filter by status">
+        {STATUS_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className={f === status ? "chip active" : "chip"}
+            aria-pressed={f === status}
+            onClick={() => onStatusChange(f)}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
       <input
         type="search"
         aria-label="Search applications"
@@ -29,23 +43,7 @@ export default function Toolbar({
       />
 
       <select
-        aria-label="Filter by status"
-        value={status}
-        onChange={(e) => {
-          const next = e.target.value;
-          onStatusChange(isStatus(next) ? next : "all");
-        }}
-      >
-        <option value="all">All statuses</option>
-        {STATUSES.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
-        ))}
-      </select>
-
-      <select
-        aria-label="Sort by date added"
+        aria-label="Sort order"
         value={sort}
         onChange={(e) => onSortChange(e.target.value === "oldest" ? "oldest" : "newest")}
       >
