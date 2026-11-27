@@ -1,0 +1,35 @@
+:root {
+  /* surfaces */
+  --bg: #0a0f11;
+  --surface: #0f171b;
+  --surface-raised: #131d22;
+  --border: #1c2a30;
+
+  /* text */
+  --text: #e9f0f0;
+  --text-muted: #8da3a4;
+
+  /* brand */
+  --accent: #2dcdb4;
+  --accent-contrast: #04211c;
+
+  /* stage colours */
+  --stage-wishlist: #7f8f94;
+  --stage-applied: #4d8ff5;
+  --stage-interview: #f6b324;
+  --stage-offer: #3ddc6e;
+  --stage-rejected: #f4596a;
+
+  /* shape and spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* type */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+}
