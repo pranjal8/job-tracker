@@ -11,10 +11,10 @@
 }
 
 .topbar-inner {
-  max-width: 1100px;
+  max-width: var(--page-max);
+  padding: 0 var(--gutter);
   min-height: 56px;
   margin: 0 auto;
-  padding: 0 var(--space-6);
   display: flex;
   align-items: center;
   gap: var(--space-6);
@@ -56,9 +56,9 @@
 }
 
 .page {
-  max-width: 1100px;
+  max-width: var(--page-max);
+  padding: var(--space-6) var(--gutter);
   margin: 0 auto;
-  padding: var(--space-6);
 }
 
 .page h1 {
@@ -69,6 +69,7 @@
 .page-subtitle {
   margin: var(--space-2) 0 var(--space-6);
   color: var(--text-muted);
+  max-width: 70ch;
 }
 
 /* ---------- Board and columns ---------- */
@@ -420,4 +421,215 @@ dialog textarea {
 }
 .column[data-status="rejected"] {
   --stage: var(--stage-rejected);
+}
+.panel {
+  margin-bottom: var(--space-6);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.panel-title {
+  margin-bottom: var(--space-4);
+  font-size: 18px;
+}
+
+.stack-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stack-seg {
+  flex-basis: 0;
+}
+
+.seg-wishlist {
+  background: var(--stage-wishlist);
+}
+.seg-applied {
+  background: var(--stage-applied);
+}
+.seg-interview {
+  background: var(--stage-interview);
+}
+.seg-offer {
+  background: var(--stage-offer);
+}
+.seg-rejected {
+  background: var(--stage-rejected);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 0 0 var(--space-6);
+  border-block: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse; /* number above the label, though the label comes first in the HTML */
+  padding: var(--space-4) var(--space-2);
+}
+
+.stat dt {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.two-col .panel {
+  margin-bottom: 0;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rows li:last-child {
+  border-bottom: none;
+}
+/* ---------- Insights charts (append to App.css) ---------- */
+
+.two-col + .panel {
+  margin-top: var(--space-4);
+}
+
+.seg-accent {
+  background: var(--accent);
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bar-label {
+  text-transform: capitalize;
+}
+
+.bar-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bar-value {
+  min-width: 4.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.funnel-note {
+  margin: var(--space-4) 0 0;
+  font-size: 13px;
+}
+
+.week-chart {
+  display: flex;
+  gap: var(--space-3);
+  height: 220px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.week-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-plot {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.week-bar {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-top: 3px solid var(--accent);
+}
+
+.week-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
