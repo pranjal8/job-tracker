@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
 import App from "./App";
 import { ApplicationsProvider } from "./state/ApplicationContext";
+import { BrowserRouter } from "react-router";
 
 console.log("2 main.tsx");
 const rootElement = document.getElementById("root");
@@ -10,8 +12,10 @@ if (!rootElement) throw new Error("Root element #root not found in index.html");
 
 createRoot(rootElement).render(
   <StrictMode>
-    <ApplicationsProvider>
-      <App />
-    </ApplicationsProvider>
+    <BrowserRouter>
+      <ApplicationsProvider>
+        <App />
+      </ApplicationsProvider>
+    </BrowserRouter>
   </StrictMode>,
 );

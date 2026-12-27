@@ -55,7 +55,9 @@ const AddApplicationForm = () => {
         value={link}
         onChange={(e) => setLink(e.target.value)}
       />
-      <button type="submit">Add application</button>
+      <button type="submit" className="primary">
+        Add application
+      </button>
     </form>
   );
 };
