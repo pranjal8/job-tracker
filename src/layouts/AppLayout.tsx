@@ -1,5 +1,5 @@
-import React from "react";
 import { NavLink, Outlet } from "react-router";
+import { useAuth } from "../auth/AuthContext";
 
 const links = [
   { to: "/", label: "Overview", end: true },
@@ -7,7 +7,10 @@ const links = [
   { to: "/pipeline", label: "Pipeline" },
   { to: "/analyzer", label: "AI Analyzer" },
 ];
-const AppLayout = () => {
+
+export default function AppLayout() {
+  const { user, signOut } = useAuth();
+
   return (
     <>
       <header className="topbar">
@@ -28,6 +31,15 @@ const AppLayout = () => {
               </NavLink>
             ))}
           </nav>
+
+          <div className="topbar-user">
+            <span className="avatar" title={user?.email}>
+              {user?.name.charAt(0).toUpperCase()}
+            </span>
+            <button type="button" onClick={signOut}>
+              Log out
+            </button>
+          </div>
         </div>
       </header>
 
@@ -36,6 +48,4 @@ const AppLayout = () => {
       </main>
     </>
   );
-};
-
-export default AppLayout;
+}
