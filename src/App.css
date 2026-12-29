@@ -535,6 +535,7 @@ dialog textarea {
 .rows li:last-child {
   border-bottom: none;
 }
+
 /* ---------- Insights charts (append to App.css) ---------- */
 
 .two-col + .panel {
@@ -632,4 +633,102 @@ dialog textarea {
   font-size: 12px;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+/* ---------- Top bar user (append to App.css) ---------- */
+
+.topbar-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+/* ---------- Sign in ---------- */
+
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* The design uses white text on teal, which is hard to read; dark text passes contrast. */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: clamp(24px, 6vw, 72px);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.auth-brand .logo span {
+  color: inherit;
+}
+
+.auth-brand h2 {
+  max-width: 12ch;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.1;
+}
+
+.auth-brand p {
+  max-width: 36ch;
+  margin: var(--space-4) 0 0;
+}
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+}
+
+.auth-form {
+  width: min(380px, 100%);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.auth-form h1 {
+  margin-bottom: var(--space-3);
+  font-size: 32px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-form button {
+  padding: 12px;
+}
+
+.auth-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--stage-rejected);
+}
+
+@media (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    min-height: 220px;
+  }
 }

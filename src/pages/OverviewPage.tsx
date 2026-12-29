@@ -3,8 +3,7 @@ import { STATUSES } from "../constants";
 import { useApplications } from "../state/ApplicationContext";
 import { getStats } from "../utils/getStats";
 import { daysAgo, inDays } from "../utils/relativeTime";
-
-const USER_NAME = "Pranjal"; // replaced by the signed-in user in the Sign in step
+import { useAuth } from "../auth/AuthContext";
 
 function greeting(now = new Date()) {
   const hour = now.getHours();
@@ -18,11 +17,12 @@ export default function OverviewPage() {
   const stats = getStats(applications);
   const present = STATUSES.filter((s) => stats.counts[s] > 0);
   const summary = present.map((s) => `${s} ${stats.counts[s]}`).join(", ");
+  const { user } = useAuth();
 
   return (
     <>
       <h1>
-        {greeting()}, {USER_NAME}.
+        {greeting()}, {user?.name ?? "there"}.
       </h1>
       <p className="page-subtitle">
         You have {stats.total} application{stats.total === 1 ? "" : "s"} in play. Here is how they
