@@ -11,9 +11,22 @@ function devApi() {
       Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ""));
 
       server.middlewares.use("/api/applications", async (req, res) => {
-        const { GET } = await server.ssrLoadModule("/api/applications/index.ts");
-        const response = await GET(
-          new Request("http://localhost/api/applications", { headers: req.headers }),
+        const handlers = await server.ssrLoadModule("/api/applications/index.ts");
+        const handler = handlers[req.method]; // GET or POST
+        if (!handler) {
+          res.statusCode = 405; // method not allowed
+          return res.end();
+        }
+
+        const chunks = []; // the request body arrives in pieces
+        for await (const chunk of req) chunks.push(chunk);
+
+        const response = await handler(
+          new Request("http://localhost/api/applications", {
+            method: req.method,
+            headers: req.headers,
+            body: chunks.length ? new Blob(chunks) : undefined,
+          }),
         );
         res.statusCode = response.status;
         res.setHeader("content-type", "application/json");
