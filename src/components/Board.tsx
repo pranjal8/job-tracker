@@ -1,4 +1,4 @@
-import { DndContext, PointerSensor, useSensors, useSensor } from "@dnd-kit/core";
+import { DndContext, PointerSensor, pointerWithin, useSensors, useSensor } from "@dnd-kit/core";
 import type { DragEndEvent } from "@dnd-kit/core";
 import { isStatus, type Status } from "../constants";
 import { useApplicationsDispatch } from "../state/ApplicationContext";
@@ -27,7 +27,7 @@ export default function Board({ applications, statuses, onEdit, onDelete }: Prop
   }
 
   return (
-    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
+    <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragEnd={handleDragEnd}>
       <div className="board">
         {statuses.map((status) => (
           <Column

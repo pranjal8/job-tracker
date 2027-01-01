@@ -12,7 +12,7 @@ interface Props {
 
 const Column = ({ status, applications, onEdit, onDelete }: Props) => {
   const { setNodeRef, isOver } = useDroppable({ id: status });
-  console.log("7 Column");
+
   return (
     <div className={isOver ? "column column-over" : "column"} data-status={status} ref={setNodeRef}>
       <h3 className="column-title">

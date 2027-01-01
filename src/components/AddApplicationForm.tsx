@@ -41,12 +41,16 @@ const AddApplicationForm = () => {
         placeholder="Company"
         value={company}
         onChange={(e) => setCompany(e.target.value)}
+        required
+        maxLength={120}
       />
       <input
         aria-label="Role"
         placeholder="Role"
         value={role}
         onChange={(e) => setRole(e.target.value)}
+        required
+        maxLength={120}
       />
       <input
         aria-label="Job link"
@@ -54,6 +58,8 @@ const AddApplicationForm = () => {
         type="url"
         value={link}
         onChange={(e) => setLink(e.target.value)}
+        pattern="https?://.+"
+        title="Start the link with http:// or https://"
       />
       <button type="submit" className="primary">
         Add application

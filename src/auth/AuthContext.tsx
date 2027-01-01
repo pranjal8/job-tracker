@@ -18,11 +18,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { signOut } = useClerkAuth();
   const { user: clerkUser, isLoaded } = useUser();
 
+  const email = clerkUser?.primaryEmailAddress?.emailAddress ?? "";
+
   // Derived from Clerk on every render, so there is only one source of truth
   const user: User | null = clerkUser
     ? {
-        name: clerkUser.firstName || "there",
-        email: clerkUser.primaryEmailAddress?.emailAddress ?? "",
+        name: clerkUser.firstName || email.split("@")[0] || "there",
+        email,
       }
     : null;
 

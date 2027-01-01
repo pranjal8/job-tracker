@@ -108,14 +108,6 @@
   padding: var(--space-2);
   margin-bottom: var(--space-2);
 }
-
-/* Delete this rule if the drag handle (not the card) carries {...attributes}.
-   Buttons already get a focus ring from base.css. */
-.card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .card-select {
   display: flex;
   align-items: center;
@@ -127,12 +119,10 @@
   flex: 1;
   min-width: 0;
 }
-
 .card-select button {
   padding: 2px 8px;
   font-size: 13px;
 }
-
 .drag-handle {
   cursor: grab;
   touch-action: none;

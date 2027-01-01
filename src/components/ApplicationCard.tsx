@@ -12,17 +12,21 @@ interface Props {
 }
 
 function ApplicationCard({ application, onEdit, onDelete }: Props) {
-  console.log("8 ApplicationCard");
   const dispatch = useApplicationsDispatch();
-  const { setNodeRef, listeners, attributes, transform } = useDraggable({ id: application.id });
+  const { setNodeRef, setActivatorNodeRef, listeners, transform } = useDraggable({
+    id: application.id,
+  });
 
   const style = transform
     ? { transform: CSS.Translate.toString(transform), zIndex: 10 }
     : undefined;
 
   return (
-    <div className="card" ref={setNodeRef} style={style} {...listeners} {...attributes}>
+    <div className="card" ref={setNodeRef} style={style}>
       <div className="card-select">
+        <span ref={setActivatorNodeRef} className="drag-handle" aria-hidden="true" {...listeners}>
+          ⠿
+        </span>
         <select
           aria-label={`Status for ${application.company}`}
           value={application.status}

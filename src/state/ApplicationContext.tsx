@@ -25,6 +25,8 @@ export function ApplicationsProvider({ children }: { children: ReactNode }) {
   const { isSignedIn, userId, getToken } = useAuth();
   const [error, setError] = useState("");
   const queue = useRef(Promise.resolve());
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // dispatch changes the screen AND saves to the server
   const dispatch = useCallback(
@@ -33,45 +35,74 @@ export function ApplicationsProvider({ children }: { children: ReactNode }) {
       queue.current = queue.current // 2. then save, one at a time
         .then(async () => {
           const res = await saveAction(action, await getToken());
-          if (res && !res.ok) setError("A change was not saved. Refresh the page.");
+          if (res && !res.ok) setError("Your last change was not saved.");
         })
-        .catch(() => setError("A change was not saved. Refresh the page."));
+        .catch(() => setError("Your last change was not saved."));
     },
     [getToken],
   );
 
-  // Load the signed-in user's jobs
   useEffect(() => {
     localDispatch({ type: "load", applications: [] }); // never show a previous user's jobs
-    if (!isSignedIn) return;
+    setLoadedFor(null);
+    setLoadFailed(false);
+    if (!isSignedIn || !userId) return;
 
     let ignore = false;
 
-    async function load() {
-      const token = await getToken();
-      const res = await fetch("/api/applications", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) return console.error("Could not load jobs", res.status);
-      const data = await res.json();
-      if (!ignore) localDispatch({ type: "load", applications: data });
+    async function load(id: string) {
+      try {
+        const token = await getToken();
+        const res = await fetch("/api/applications", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) throw new Error(`Could not load jobs: ${res.status}`);
+        const data = await res.json();
+        if (ignore) return;
+        localDispatch({ type: "load", applications: data });
+        setLoadedFor(id);
+      } catch (err) {
+        console.error(err);
+        if (!ignore) setLoadFailed(true);
+      }
     }
 
-    void load();
+    void load(userId);
     return () => {
       ignore = true; // an old request must not overwrite newer data
     };
   }, [isSignedIn, userId, getToken]);
+
+  let content: ReactNode = children;
+  if (isSignedIn && loadFailed) {
+    content = (
+      <p className="page" role="alert">
+        Could not load your applications.{" "}
+        <button type="button" onClick={() => window.location.reload()}>
+          Try again
+        </button>
+      </p>
+    );
+  } else if (isSignedIn && loadedFor !== userId) {
+    content = (
+      <p className="page" role="status">
+        Loading your applications…
+      </p>
+    );
+  }
 
   return (
     <ApplicationContext value={applications}>
       <DispatchContext value={dispatch}>
         {error && (
           <p className="page" role="alert">
-            {error}
+            {error}{" "}
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload
+            </button>
           </p>
         )}
-        {children}
+        {content}
       </DispatchContext>
     </ApplicationContext>
   );

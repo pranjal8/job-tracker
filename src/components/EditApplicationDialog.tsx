@@ -56,19 +56,35 @@ function EditForm({ application, onDone }: { application: Application; onDone: (
     <form onSubmit={handleSubmit}>
       <label>
         Company
-        <input value={company} onChange={(e) => setCompany(e.target.value)} required />
+        <input
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+          required
+          maxLength={120}
+        />
       </label>
       <label>
         Role
-        <input value={role} onChange={(e) => setRole(e.target.value)} required />
+        <input value={role} onChange={(e) => setRole(e.target.value)} required maxLength={120} />
       </label>
       <label>
         Link
-        <input value={link} onChange={(e) => setLink(e.target.value)} type="url" />
+        <input
+          value={link}
+          onChange={(e) => setLink(e.target.value)}
+          type="url"
+          pattern="https?://.+"
+          title="Start the link with http:// or https://"
+        />
       </label>
       <label>
         Notes
-        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
+        <textarea
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          rows={3}
+          maxLength={5000}
+        />
       </label>
       <label>
         Interview date
