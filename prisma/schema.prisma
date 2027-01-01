@@ -1,0 +1,30 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum Status {
+    wishlist
+    applied
+    interview
+    offer
+    rejected
+}
+
+model Application {
+    id            String   @id @db.Uuid
+    userId        String
+    company       String
+    role          String
+    status        Status   @default(wishlist)
+    link          String   @default("")
+    notes         String?
+    interviewDate String?
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
+
+    @@index([userId, createdAt])
+}

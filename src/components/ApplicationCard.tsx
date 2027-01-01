@@ -55,9 +55,11 @@ function ApplicationCard({ application, onEdit, onDelete }: Props) {
       {application.interviewDate && (
         <p className="card-date">Interview: {formatDate(application.interviewDate)}</p>
       )}
-      <a href={application.link} target="_blank" rel="noreferrer">
-        View posting
-      </a>
+      {application.link && (
+        <a href={application.link} target="_blank" rel="noreferrer">
+          View posting
+        </a>
+      )}
     </div>
   );
 }
