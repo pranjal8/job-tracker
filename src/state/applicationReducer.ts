@@ -6,7 +6,8 @@ export type Action =
   | { type: "move"; id: Application["id"]; status: Status }
   | { type: "delete"; id: Application["id"] }
   | { type: "update"; id: Application["id"]; changes: Partial<Omit<Application, "id">> }
-  | { type: "restore"; application: Application; index: number };
+  | { type: "restore"; application: Application; index: number }
+  | { type: "load"; applications: Application[] };
 
 // A reducer must be pure: no randomness, no storage, no setState.
 // Ids and dates are created before dispatching (in event handlers).
@@ -33,7 +34,8 @@ export function applicationReducer(state: Application[], action: Action): Applic
 
       return [...state.slice(0, index), action.application, ...state.slice(index)];
     }
-
+    case "load":
+      return action.applications;
     default:
       return assertNever(action);
   }
