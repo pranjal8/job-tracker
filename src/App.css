@@ -683,6 +683,8 @@ dialog textarea {
   display: grid;
   place-items: center;
   padding: var(--space-6);
+  align-content: center;
+  gap: var(--space-3);
 }
 
 .auth-form {
@@ -721,4 +723,12 @@ dialog textarea {
   .auth-brand {
     min-height: 220px;
   }
+}
+
+.demo-banner {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
 }

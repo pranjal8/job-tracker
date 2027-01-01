@@ -9,7 +9,7 @@ const links = [
 ];
 
 export default function AppLayout() {
-  const { user, signOut } = useAuth();
+  const { user, isDemo, signOut } = useAuth();
 
   return (
     <>
@@ -44,6 +44,11 @@ export default function AppLayout() {
       </header>
 
       <main className="page">
+        {isDemo && (
+          <p className="demo-banner" role="status">
+            Demo mode: changes are not saved. Log out to create an account.
+          </p>
+        )}
         <Outlet />
       </main>
     </>

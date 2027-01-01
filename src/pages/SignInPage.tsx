@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
 export default function SignInPage() {
-  const { user } = useAuth();
+  const { user, startDemo } = useAuth();
   const location = useLocation();
 
   // Where the visitor was heading before being sent here (set by RequireAuth)
@@ -31,6 +31,9 @@ export default function SignInPage() {
 
       <main className="auth-panel">
         <SignIn routing="hash" withSignUp fallbackRedirectUrl={from} />
+        <button type="button" onClick={startDemo}>
+          Try the demo, no account needed
+        </button>
       </main>
     </div>
   );

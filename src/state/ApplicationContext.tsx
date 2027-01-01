@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import { useAuth } from "@clerk/react";
+import { useAuth as useAppAuth } from "../auth/AuthContext";
+import { applicationList } from "../data/sampleApplications";
 import { applicationReducer, type Action } from "./applicationReducer";
 import { saveAction } from "./saveAction";
 import type { Application } from "../types";
@@ -23,15 +25,17 @@ export function ApplicationsProvider({ children }: { children: ReactNode }) {
   // localDispatch changes only what is on screen
   const [applications, localDispatch] = useReducer(applicationReducer, []);
   const { isSignedIn, userId, getToken } = useAuth();
+  const { isDemo } = useAppAuth();
   const [error, setError] = useState("");
   const queue = useRef(Promise.resolve());
-  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null); // whose jobs have arrived
   const [loadFailed, setLoadFailed] = useState(false);
 
   // dispatch changes the screen AND saves to the server
   const dispatch = useCallback(
     (action: Action) => {
       localDispatch(action); // 1. screen updates at once
+      if (isDemo) return; // demo changes stay in the browser
       queue.current = queue.current // 2. then save, one at a time
         .then(async () => {
           const res = await saveAction(action, await getToken());
@@ -39,13 +43,18 @@ export function ApplicationsProvider({ children }: { children: ReactNode }) {
         })
         .catch(() => setError("Your last change was not saved."));
     },
-    [getToken],
+    [getToken, isDemo],
   );
 
+  // Load the jobs: sample data for the demo, the server for a signed-in user
   useEffect(() => {
     localDispatch({ type: "load", applications: [] }); // never show a previous user's jobs
     setLoadedFor(null);
     setLoadFailed(false);
+    if (isDemo) {
+      localDispatch({ type: "load", applications: applicationList });
+      return;
+    }
     if (!isSignedIn || !userId) return;
 
     let ignore = false;
@@ -71,8 +80,9 @@ export function ApplicationsProvider({ children }: { children: ReactNode }) {
     return () => {
       ignore = true; // an old request must not overwrite newer data
     };
-  }, [isSignedIn, userId, getToken]);
+  }, [isDemo, isSignedIn, userId, getToken]);
 
+  // What to show: the error, the loading message, or the app itself
   let content: ReactNode = children;
   if (isSignedIn && loadFailed) {
     content = (
