@@ -1,17 +1,6 @@
 import { getUserId } from "../../server/auth.js";
 import { db } from "../../server/db.js";
-import { z } from "zod";
-
-const newApplication = z.object({
-  id: z.uuid(),
-  company: z.string().trim().min(1).max(120),
-  role: z.string().trim().min(1).max(120),
-  status: z.enum(["wishlist", "applied", "interview", "offer", "rejected"]),
-  link: z.union([z.literal(""), z.url({ protocol: /^https?$/ })]),
-  notes: z.string().max(5000).optional(),
-  interviewDate: z.string().optional(),
-  createdAt: z.iso.datetime().optional(),
-});
+import { newApplication } from "../../server/schema.js";
 
 export async function GET(request: Request) {
   const userId = await getUserId(request);

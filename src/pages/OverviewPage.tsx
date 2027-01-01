@@ -18,6 +18,7 @@ export default function OverviewPage() {
   const present = STATUSES.filter((s) => stats.counts[s] > 0);
   const summary = present.map((s) => `${s} ${stats.counts[s]}`).join(", ");
   const { user } = useAuth();
+  console.log(user);
 
   return (
     <>

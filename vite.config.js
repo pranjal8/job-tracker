@@ -11,7 +11,8 @@ function devApi() {
       Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ""));
 
       server.middlewares.use("/api/applications", async (req, res) => {
-        const handlers = await server.ssrLoadModule("/api/applications/index.ts");
+        const file = req.url === "/" ? "index.ts" : "[id].ts";
+        const handlers = await server.ssrLoadModule(`/api/applications/${file}`);
         const handler = handlers[req.method]; // GET or POST
         if (!handler) {
           res.statusCode = 405; // method not allowed
@@ -22,7 +23,7 @@ function devApi() {
         for await (const chunk of req) chunks.push(chunk);
 
         const response = await handler(
-          new Request("http://localhost/api/applications", {
+          new Request(`http://localhost${req.originalUrl}`, {
             method: req.method,
             headers: req.headers,
             body: chunks.length ? new Blob(chunks) : undefined,
