@@ -2,7 +2,7 @@ import process from "node:process";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
-// Runs the /api function during `npm run dev`. Vercel does this itself in production.
+// Runs the /api functions during `npm run dev`. Vercel does this itself in production.
 function devApi() {
   return {
     name: "dev-api",
@@ -10,10 +10,14 @@ function devApi() {
       // Makes .env values available to server code as process.env
       Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), ""));
 
-      server.middlewares.use("/api/applications", async (req, res) => {
-        const file = req.url === "/" ? "index.ts" : "[id].ts";
-        const handlers = await server.ssrLoadModule(`/api/applications/${file}`);
-        const handler = handlers[req.method]; // GET or POST
+      server.middlewares.use("/api", async (req, res) => {
+        // Inside this function, req.url no longer starts with "/api"
+        let file = "applications/[id].ts";
+        if (req.url === "/applications") file = "applications/index.ts";
+        if (req.url === "/analyze") file = "analyze.ts";
+
+        const handlers = await server.ssrLoadModule(`/api/${file}`);
+        const handler = handlers[req.method]; // GET, POST, PATCH or DELETE
         if (!handler) {
           res.statusCode = 405; // method not allowed
           return res.end();
