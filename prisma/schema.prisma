@@ -28,3 +28,11 @@ model Application {
 
     @@index([userId, createdAt])
 }
+
+model AnalysisUsage {
+    userId String
+    day    String
+    count  Int    @default(1)
+
+    @@id([userId, day])
+}

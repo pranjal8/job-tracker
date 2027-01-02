@@ -13,6 +13,7 @@ export async function POST(request: Request) {
   // The id check matters: with an undefined userId, Prisma would delete every row
   if (event.type === "user.deleted" && event.data.id) {
     await db.application.deleteMany({ where: { userId: event.data.id } });
+    await db.analysisUsage.deleteMany({ where: { userId: event.data.id } }); // new line
   }
 
   return new Response(null, { status: 204 });
